@@ -1,0 +1,12 @@
+[package]
+name = "topic-broker"
+version = "0.1.0"
+edition = "2024"
+# keeps plain `cargo run` starting the server now that there are other binaries
+default-run = "topic-broker"
+
+[dependencies]
+anyhow = "1.0.105"
+bytes = "1.12.2"
+crossbeam-queue = "0.3.14"
+tokio = { version = "1.54.1", features = ["full"] }
