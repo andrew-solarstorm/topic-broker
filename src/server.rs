@@ -41,7 +41,6 @@ pub async fn handle_connection(mut stream: TcpStream, broker: Arc<Broker>) -> Re
     };
 
     let payload = Payload::decode(frame)?;
-
     if let Payload::Subsribe { topic, role } = payload {
         match role {
             payload::Role::Producer => producer::produce(stream, broker).await?,
